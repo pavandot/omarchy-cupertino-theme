@@ -1,0 +1,7 @@
+background       = "#2a2a2e"
+background-alpha = 0.6
+text             = "#f5f5f7"
+border           = "rgba(ffffff59) rgba(ffffff14) 160deg"
+border-alpha     = 1.0
+border-width     = 1
+countdown        = "#0a84ff"

@@ -1,0 +1,12 @@
+background                = "#2a2a2e"
+background-alpha          = 0.6
+text                      = "#f5f5f7"
+border                    = "rgba(ffffff59) rgba(ffffff14) 160deg"
+border-alpha              = 1.0
+scrim                     = "#000000"
+scrim-alpha               = 0.2
+selected-background       = "#0a84ff"
+selected-background-alpha = 0.9
+selected-text             = "#ffffff"
+selected-border           = "#0a84ff"
+selected-border-alpha     = 0.0
