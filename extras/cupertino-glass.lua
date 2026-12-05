@@ -1,6 +1,8 @@
 -- Cupertino theme: Liquid Glass blur, soft shadows, hairline borders and
 -- macOS-like rounded corners. Installed by extras/install-glass.sh.
 -- Remove the matching require line from ~/.config/hypr/hyprland.lua to disable.
+-- It loads before Omarchy's toggles, so Appearance > Windows (corners, gaps,
+-- glassy) and Animations Off still override it, as they do any theme.
 
 hl.config({
   general = {
@@ -38,10 +40,11 @@ hl.config({
   },
 })
 
--- Glass shell surfaces. ignore_alpha keeps the faint dim scrim behind menus
--- and the launcher from being blurred, so only the cards frost.
+-- Glass shell surfaces, the same set Omarchy's Glassy Windows frosts plus the
+-- dock. ignore_alpha keeps the faint dim scrim behind menus, the launcher and
+-- the app grid from being blurred, so only the cards frost.
 hl.layer_rule({
-  match = { namespace = "^omarchy-(bar|menu|clipboard|emojis|notifications|osd|polkit|reminders|keyboard-panel|network-qr)$" },
+  match = { namespace = "^omarchy-(bar|menu|clipboard|emojis|notifications|osd|polkit|reminders|keyboard-panel|network-qr|image-selector|dock|dock-apps)$" },
   blur = true,
   ignore_alpha = 0.3,
 })

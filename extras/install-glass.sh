@@ -6,10 +6,38 @@ src="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/cupertino-glass.lua"
 dest="$HOME/.config/hypr/cupertino-glass.lua"
 conf="$HOME/.config/hypr/hyprland.lua"
 line='require("hypr.cupertino-glass")'
+comment='-- Cupertino theme: Liquid Glass blur, shadows, hairline borders.'
+toggles='require("default.hypr.toggles")'
 
 cp -- "$src" "$dest"
-if ! grep -qF "$line" "$conf"; then
-  printf '\n-- Cupertino theme: Liquid Glass blur, shadows, hairline borders.\n%s\n' "$line" >>"$conf"
+
+# Omarchy loads its Appearance toggles (Sharp/Rounded corners, Gaps Off, Glassy
+# Windows, Animations Off) after every theme, so the glass goes in just above
+# them, the place a theme's own Hyprland config takes. Older installs appended
+# it below them, which overrode those toggles; move it.
+line_no=$(grep -nxF "$line" "$conf" | head -1 | cut -d: -f1 || true)
+toggles_no=$(grep -nxF "$toggles" "$conf" | head -1 | cut -d: -f1 || true)
+
+if [[ -n $toggles_no && ( -z $line_no || $line_no -gt $toggles_no ) ]]; then
+  cp -- "$conf" "$conf.bak.$(date +%s)"
+  tmp=$(mktemp)
+  awk -v line="$line" -v comment="$comment" -v toggles="$toggles" '
+    $0 == line || $0 == comment { next }
+    { lines[++n] = $0 }
+    END {
+      while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--
+      for (i = 1; i <= n; i++) if (lines[i] == toggles) { at = i; break }
+      while (at > 1 && lines[at - 1] ~ /^[[:space:]]*--/) at--
+      for (i = 1; i <= n; i++) {
+        if (i == at) { print comment; print line; print "" }
+        print lines[i]
+      }
+    }
+  ' "$conf" >"$tmp"
+  cat -- "$tmp" >"$conf"
+  rm -f -- "$tmp"
+elif [[ -z $line_no ]]; then
+  printf '\n%s\n%s\n' "$comment" "$line" >>"$conf"
 fi
 
 hyprctl reload >/dev/null
